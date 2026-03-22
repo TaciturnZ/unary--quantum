@@ -1,0 +1,7 @@
+{
+  "files.associations": {
+    "*.v": "verilog"
+  },
+  "python.defaultInterpreterPath": "python3",
+  "editor.formatOnSave": false
+}

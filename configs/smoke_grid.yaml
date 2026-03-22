@@ -1,0 +1,28 @@
+simulator: iverilog
+top: tb_multiplier_compare
+rtl_files:
+  - rtl/unary_multiplier.v
+  - rtl/bsg_classical.v
+  - rtl/bsg_qassist.v
+  - tb/tb_multiplier_compare.v
+
+sweep:
+  stream_length: [64, 256]
+  x_value: [32, 128]
+  y_value: [64]
+  corr_mode: [2]
+  measurement_budget: [0, 16, 32]
+  q_refresh_period: [1, 4]
+  decorrelation_strength: [0, 255]
+
+cost_weights:
+  alpha: 1.0
+  beta: 1.0
+  gamma: 0.25
+  delta: 2.0
+
+proxies:
+  classical_area: 8.0
+  qassist_area: 12.0
+  base_energy_per_cycle: 1.0
+  measurement_energy: 4.0

@@ -1,0 +1,5 @@
+x_value,y_value,stream_length,best_qassist_cost,best_qassist_error,best_qassist_budget,best_qassist_corr_mode,best_classical_scheme,best_classical_cost,best_classical_error,cost_delta,error_delta,qassist_wins
+32,64,64,95.75,0.015625,0,2,classical_indep,91.75,0.015625,4.0,0.0,0
+32,64,256,339.5,0.015625,0,2,classical_indep,335.5,0.015625,4.0,0.0,0
+128,64,64,100.75,0.046875,0,2,classical_indep,96.75,0.046875,4.0,0.0,0
+128,64,256,372.0,0.007812,0,2,classical_indep,368.0,0.007812,4.0,0.0,0

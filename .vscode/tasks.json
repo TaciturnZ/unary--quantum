@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Unary Quantum: Single Case",
+      "type": "shell",
+      "command": "iverilog -g2012 -s tb_multiplier_compare -o /tmp/uq_single.out rtl/unary_multiplier.v rtl/bsg_classical.v rtl/bsg_qassist.v tb/tb_multiplier_compare.v && vvp /tmp/uq_single.out",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Smoke Sweep",
+      "type": "shell",
+      "command": "python3 scripts/run_sweep.py --config configs/smoke_grid.yaml --results-dir results/raw/smoke",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Parse Smoke",
+      "type": "shell",
+      "command": "python3 scripts/parse_results.py --input-glob \"results/raw/smoke/*.log\" --output results/raw/smoke_parsed.csv",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Plot Smoke",
+      "type": "shell",
+      "command": "python3 scripts/find_crossover.py --input results/raw/smoke_parsed.csv --summary-output results/raw/smoke_crossover_summary.csv --plot-output results/plots/smoke_crossover_boundary.png",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Full Sweep",
+      "type": "shell",
+      "command": "python3 scripts/run_sweep.py --config configs/experiment_grid.example.yaml --results-dir results/raw/full",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Parse Full",
+      "type": "shell",
+      "command": "python3 scripts/parse_results.py --input-glob \"results/raw/full/*.log\" --output results/raw/full_parsed.csv",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unary Quantum: Plot Full",
+      "type": "shell",
+      "command": "python3 scripts/find_crossover.py --input results/raw/full_parsed.csv --summary-output results/raw/full_crossover_summary.csv --plot-output results/plots/full_crossover_boundary.png",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

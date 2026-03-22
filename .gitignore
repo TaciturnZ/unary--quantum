@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.DS_Store
+
+results/raw/smoke/
+results/raw/full/
+results/raw/*.out
+results/raw/*.log
+results/raw/*.json
+
+*.out
